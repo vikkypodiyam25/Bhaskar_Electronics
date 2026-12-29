@@ -10,5 +10,10 @@ Responsive service website and management API for Bhaskar Electronics, Kanker, C
 
 Cloudinary and SMTP are optional and documented in `docs/SETUP.md`. No credentials are included. The first admin is provisioned from environment variables when the API connects; no public registration exists.
 
+## Deploy to Vercel
+Import this repository as a Vercel project and keep the project root set to the repository root (do not set it to `backend/` or `frontend/`). The included `vercel.json` builds the Vite site and routes `/api/*` to the Express serverless function. The frontend uses same-origin `/api` in production, so `VITE_API_URL` is not required for this setup.
+
+In Vercel Project Settings → Environment Variables, set `MONGODB_URI` to a reachable MongoDB Atlas connection string, `JWT_SECRET` to a random secret of at least 32 characters, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. Add `CLIENT_ORIGIN` as the deployed site origin (for example `https://your-project.vercel.app`). Set optional Cloudinary and SMTP variables if those features are needed. Redeploy after adding or changing environment variables. The first successful database connection provisions the admin account if it does not already exist.
+
 ## Project structure
 `frontend/` contains the React/Vite public site and admin UI. `backend/` contains the Express API and Mongoose models. See `docs/` for requirements, data model, API and deployment notes.
