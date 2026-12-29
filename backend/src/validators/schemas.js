@@ -1,0 +1,4 @@
+import { z } from 'zod';
+export const bookingInput=z.object({customerName:z.string().trim().min(2).max(100),phone:z.string().regex(/^[+\d][\d\s()-]{7,18}$/),email:z.union([z.string().email(),z.literal('')]).optional(),tvBrand:z.string().min(1).max(80),tvType:z.string().min(1).max(80),screenSize:z.string().max(30).optional(),problemCategory:z.string().min(1).max(100),problemDescription:z.string().min(10).max(2000),serviceAddress:z.string().min(8).max(500),preferredDate:z.coerce.date(),preferredContactMethod:z.enum(['phone','whatsapp','email']).default('phone')});
+export const enquiryInput=z.object({name:z.string().trim().min(2).max(100),phone:z.string().regex(/^[+\d][\d\s()-]{7,18}$/),email:z.union([z.string().email(),z.literal('')]).optional(),message:z.string().min(5).max(2000)});
+export const reviewInput=z.object({name:z.string().trim().min(2).max(100),rating:z.number().int().min(1).max(5),message:z.string().min(10).max(1000)});
